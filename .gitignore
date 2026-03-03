@@ -1,0 +1,23 @@
+# Build e pasta bin/obj
+bin/
+obj/
+
+# Arquivos de log
+*.log
+
+# Pacotes do NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Arquivos de usuário do Visual Studio
+*.user
+*.suo
+*.vs/
+
+# SQLite database
+*.db
+*.sqlite
+
+# Configurações locais
+appsettings.Development.json

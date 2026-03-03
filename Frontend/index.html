@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-box">
+            <h1>Bem-vindo à Academia</h1>
+           
+            <div class="auth-tabs">
+                <button class="active" onclick="toggleAuth('login')">Fazer Login</button>
+                <button onclick="toggleAuth('cadastro')">Cadastrar</button>
+            </div>
+ 
+            <div id="login-form">
+                <p>Digite seu ID numérico para entrar:</p>
+                <input type="text" id="loginId" placeholder="Seu ID (Ex: 10)" pattern="\d*">
+                <button class="btn-primary" onclick="realizarLogin()">ENTRAR</button>
+            </div>
+ 
+            <div id="cadastro-form" class="hidden">
+                <input type="text" id="novoNome" placeholder="Nome Completo" required>
+                <input type="email" id="novoEmail" placeholder="E-mail" required>
+                <input type="text" id="novoTelefone" placeholder="Telefone" required>
+               
+                <label>Escolha seu Plano:</label>
+                <div class="plan-cards">
+                    <div class="plan-option" onclick="selecionarPlanoOption(this, 'ESSENTIAL', 99)">
+                        <h3>ESSENTIAL</h3>
+                        <p>R$ 99,00</p>
+                    </div>
+                    <div class="plan-option" onclick="selecionarPlanoOption(this, 'MAX PRO', 129)">
+                        <h3>MAX PRO</h3>
+                        <p>R$ 129,00</p>
+                    </div>
+                    <div class="plan-option" onclick="selecionarPlanoOption(this, 'MAX VIP', 189)">
+                        <h3>MAX VIP</h3>
+                        <p>R$ 189,00</p>
+                    </div>
+                </div>
+                <input type="hidden" id="selectedPlanData"> <button class="btn-primary" onclick="realizarCadastro()">CADASTRAR-SE</button>
+                <p class="obs">*Seu ID será gerado após o cadastro.</p>
+            </div>
+            <div id="auth-msg"></div>
+        </div>
+    </div>
+ 
+    <div id="app-screen" class="hidden">
+        <header>
+            <div class="header-content">
+                <h1>Sistema de Academia</h1>
+                <div class="user-info">
+                    Olá, <span id="user-name">Aluno</span>
+                    <button onclick="logout()" class="btn-logout">Sair</button>
+                </div>
+            </div>
+            <nav>
+                <button onclick="showSection('checkin')">Check-in</button>
+                <button onclick="showSection('alunos')">Meus Dados</button>
+            </nav>
+        </header>
+ 
+        <main>
+            <section id="checkin" class="active">
+                <h2>Realizar Check-in</h2>
+                <div class="checkin-box">
+                    <button onclick="fazerCheckinAutomatico()" class="btn-large">Confirmar Minha Presença Hoje</button>
+                </div>
+                <div id="checkinMensagem"></div>
+                <h3>Meu Histórico</h3>
+                <ul id="listaCheckins"></ul>
+            </section>
+ 
+           <section id="alunos" class="hidden">
+                <h2>Meus Dados</h2>
+                
+                <div id="dadosAlunoDisplay"></div>
+
+                <div id="acoesAluno" class="action-buttons">
+                    <button class="btn-warning" onclick="abrirFormEdicao()">Editar Cadastro</button>
+                    <button class="btn-danger" onclick="deletarContaFrontEnd()">Excluir Conta</button>
+                </div>
+
+                <div id="form-edicao" class="edit-box hidden">
+                    <h3>Editar Informações</h3>
+                    <input type="text" id="editNome" placeholder="Nome Completo">
+                    <input type="email" id="editEmail" placeholder="E-mail">
+                    <input type="text" id="editTelefone" placeholder="Telefone">
+                    
+                    <div class="edit-actions">
+                        <button class="btn-primary" onclick="salvarEdicao()">Salvar Alterações</button>
+                        <button class="btn-secondary" onclick="cancelarEdicao()">Cancelar</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
+ 
